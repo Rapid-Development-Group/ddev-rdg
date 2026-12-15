@@ -272,9 +272,11 @@ problems". It writes three things, all needed:
 | `.ddev/config.rdg-node_modules.yaml` | a `post-start` chown: a new volume is root-owned and yarn runs as the `ddev` user |
 | `.ddev/mutagen/mutagen.yml` (edited) | the ignore; without it Mutagen still writes the host copy into the volume and gets "permission denied". The `#ddev-generated` marker is dropped, so DDEV stops updating that file |
 
-First time on a project: `ddev rdg-sync`, commit, then `ddev mutagen reset && ddev restart`
-and `ddev exec -d /var/www/html/<docroot> yarn`. The host's own `node_modules` is no longer
-used and can be deleted.
+First time on a project: `ddev rdg-sync`, commit, then `ddev mutagen reset && ddev restart`.
+The theme daemon installs dependencies into the new volume itself. The first start after
+the volume is created prints `Unable to start web_extra_daemons ... spawn error`; that is
+expected, and the daemon is running about 30 seconds later. The host's own `node_modules`
+is no longer used and can be deleted.
 
 ## Mailpit on a hostname
 

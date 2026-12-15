@@ -80,4 +80,5 @@ if [ -f "$mutagen" ] && ! grep -qF "\"/$docroot/node_modules\"" "$mutagen"; then
 fi
 
 echo "Wrote $(basename "$compose"), $(basename "$hook_config"); node_modules is ignored by Mutagen"
-echo "First time on a project: 'ddev mutagen reset && ddev restart', then 'ddev exec -d /var/www/html/$docroot yarn'."
+echo "First time on a project: 'ddev mutagen reset && ddev restart'. The theme daemon installs dependencies itself."
+echo "A one-time 'web_extra_daemons ... spawn error' on that first start is expected; it clears in about 30s."
