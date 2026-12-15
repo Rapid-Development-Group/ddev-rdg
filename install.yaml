@@ -77,3 +77,8 @@ removal_actions:
     # Guarded, unlike the two above: 'ddev redis-backend' writes this same file
     # without the marker, and that one is the developer's, not ours.
     if [ -f .env.redis ] && grep -q '#ddev-generated' .env.redis; then rm -f .env.redis; fi
+  - |
+    #ddev-nodisplay
+    # Written by 'ddev rdg-sync' (rdg/node-modules.sh). The Mutagen ignore it adds to
+    # mutagen/mutagen.yml is left behind: that file is shared with DDEV and harmless.
+    rm -f docker-compose.rdg-node_modules.yaml config.rdg-node_modules.yaml

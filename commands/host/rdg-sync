@@ -314,6 +314,10 @@ fi
 # to the application instead -- which answers 200, so nothing looks wrong.
 bash "$rdg_dir/mailpit-hostname.sh" "$ddev_dir"
 
+# node_modules out of Mutagen: a container-only volume, the matching ignore, and the
+# chown the volume needs. Removes its own files when the project has no theme build.
+bash "$rdg_dir/node-modules.sh" "$ddev_dir" "$docroot"
+
 # The theme build toolchain is NOT generated here. It ships with the add-on as
 # web-build/Dockerfile.rdg-theme-toolchain, unconditionally, because it is identical
 # everywhere and a native repo -- which has no Upsun config to derive from -- needs it

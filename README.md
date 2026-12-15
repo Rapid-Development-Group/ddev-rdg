@@ -259,6 +259,25 @@ Two things do not come with a new checkout, both because they are gitignored:
 
       cp -r ~/Sites/rdg2020/.platform/local ~/Sites/rdg2020-vite/.platform/
 
+## node_modules stays out of Mutagen
+
+`ddev rdg-sync` keeps `<docroot>/node_modules` out of Mutagen whenever the docroot has a
+`package.json`. Left in the sync, ~200k files are written from the container (yarn, the
+theme watcher) and the host at once, and every start ends in "Mutagen sync completed with
+problems". It writes three things, all needed:
+
+| File | Why |
+|---|---|
+| `.ddev/docker-compose.rdg-node_modules.yaml` | a container-only named volume over `node_modules` |
+| `.ddev/config.rdg-node_modules.yaml` | a `post-start` chown: a new volume is root-owned and yarn runs as the `ddev` user |
+| `.ddev/mutagen/mutagen.yml` (edited) | the ignore; without it Mutagen still writes the host copy into the volume and gets "permission denied". The `#ddev-generated` marker is dropped, so DDEV stops updating that file |
+
+First time on a project: `ddev rdg-sync`, commit, then `ddev mutagen reset && ddev restart`.
+The theme daemon installs dependencies into the new volume itself. The first start after
+the volume is created prints `Unable to start web_extra_daemons ... spawn error`; that is
+expected, and the daemon is running about 30 seconds later. The host's own `node_modules`
+is no longer used and can be deleted.
+
 ## Mailpit on a hostname
 
 Installing the add-on puts Mailpit's UI at `https://mailpit.<project>.ddev.site`, in
